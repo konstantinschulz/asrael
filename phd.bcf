@@ -2448,8 +2448,22 @@
     <bcf:citekey order="73" intorder="1">kettunenCanTypetokenRatio2014</bcf:citekey>
     <bcf:citekey order="74" intorder="1">hamiltonDiachronicWordEmbeddings2016</bcf:citekey>
     <bcf:citekey order="75" intorder="1">koizumiRelationshipsTextLength2012</bcf:citekey>
-    <bcf:citekey order="76" intorder="1">fowlerAgileManifesto2001</bcf:citekey>
-    <bcf:citekey order="77" intorder="1">garcia-penalvoOpenKnowledgeManagement2010</bcf:citekey>
+    <bcf:citekey order="76" intorder="1">cruseLexicalSemantics1986</bcf:citekey>
+    <bcf:citekey order="77" intorder="1">cruseLexicalSemantics1986</bcf:citekey>
+    <bcf:citekey order="78" intorder="1">lauLearningWordSense2014</bcf:citekey>
+    <bcf:citekey order="79" intorder="1">resnikDistinguishingSystemsDistinguishing1999</bcf:citekey>
+    <bcf:citekey order="80" intorder="1">yousefAutomaticTranslationAlignment2022</bcf:citekey>
+    <bcf:citekey order="80" intorder="2">yousefNamedEntityAnnotation2023</bcf:citekey>
+    <bcf:citekey order="80" intorder="3">soffiantiniCrosslinguisticAnnotationTransfer2024</bcf:citekey>
+    <bcf:citekey order="81" intorder="1">bammanComputationalLinguisticsClassical2009</bcf:citekey>
+    <bcf:citekey order="82" intorder="1">bertiAncientGreekWordNet2016</bcf:citekey>
+    <bcf:citekey order="83" intorder="1">ghinassiLanguagePivotingParallel2024</bcf:citekey>
+    <bcf:citekey order="84" intorder="1">farinaPREMOVELiLaIntegrating2026</bcf:citekey>
+    <bcf:citekey order="85" intorder="1">cohenCoefficientAgreementNominal1960</bcf:citekey>
+    <bcf:citekey order="86" intorder="1">banerjeeAdaptedLeskAlgorithm2002</bcf:citekey>
+    <bcf:citekey order="87" intorder="1">kontgesMeasuringPhilosophyFirst2020</bcf:citekey>
+    <bcf:citekey order="88" intorder="1">fowlerAgileManifesto2001</bcf:citekey>
+    <bcf:citekey order="89" intorder="1">garcia-penalvoOpenKnowledgeManagement2010</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="nyt">

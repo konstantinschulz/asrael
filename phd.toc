@@ -9,18 +9,25 @@
 \contentsline {chapter}{\numberline {5}Method}{13}{chapter.5}%
 \contentsline {section}{\numberline {5.1}Experimental Setup}{13}{section.5.1}%
 \contentsline {section}{\numberline {5.2}Sensitivity to Lexical and Syntactic Variation}{15}{section.5.2}%
-\contentsline {section}{\numberline {5.3}Measuring Semantic Distance}{22}{section.5.3}%
-\contentsline {subsection}{\numberline {5.3.1}Model Card: Latin OPT}{22}{subsection.5.3.1}%
-\contentsline {subsubsection}{Model Details}{22}{section*.12}%
-\contentsline {subsubsection}{Intended Use}{23}{section*.14}%
-\contentsline {subsubsection}{Hardware and Software}{23}{section*.15}%
-\contentsline {subsubsection}{Training Data}{24}{section*.16}%
-\contentsline {subsubsection}{Evaluation Results}{24}{section*.17}%
-\contentsline {subsubsection}{Ethical Considerations and Limitations}{24}{section*.18}%
-\contentsline {subsection}{\numberline {5.3.2}Cosine Similarity between Segment Pairs}{24}{subsection.5.3.2}%
-\contentsline {section}{\numberline {5.4}High Variance in Low-Frequency Types: A Case Study on Dis Legomena}{26}{section.5.4}%
-\contentsline {section}{\numberline {5.5}Clustering of Contextual Embeddings}{30}{section.5.5}%
-\contentsline {chapter}{\numberline {6}Appendix}{40}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Appendix A: Agile and Open Methodology}{40}{section.6.1}%
-\contentsline {section}{\numberline {6.2}Appendix B: AI Usage}{41}{section.6.2}%
-\contentsline {chapter}{Bibliography}{42}{chapter*.25}%
+\contentsline {section}{\numberline {5.3}Measuring Semantic Distance}{26}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Model Card: Latin OPT}{26}{subsection.5.3.1}%
+\contentsline {subsubsection}{Model Details}{26}{section*.12}%
+\contentsline {subsubsection}{Intended Use}{27}{section*.14}%
+\contentsline {subsubsection}{Hardware and Software}{27}{section*.15}%
+\contentsline {subsubsection}{Training Data}{28}{section*.16}%
+\contentsline {subsubsection}{Evaluation Results}{28}{section*.17}%
+\contentsline {subsubsection}{Ethical Considerations and Limitations}{28}{section*.18}%
+\contentsline {subsection}{\numberline {5.3.2}Cosine Similarity between Segment Pairs}{28}{subsection.5.3.2}%
+\contentsline {section}{\numberline {5.4}High Variance in Low-Frequency Types: A Case Study on Dis Legomena}{31}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Clustering of Contextual Embeddings}{36}{section.5.5}%
+\contentsline {section}{\numberline {5.6}Diagnosing Latin Nominal Hyponyms in Practice}{39}{section.5.6}%
+\contentsline {subsection}{\numberline {5.6.1}Translation Alignment Between Latin and English}{40}{subsection.5.6.1}%
+\contentsline {chapter}{\numberline {6}Appendix}{44}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Appendix A: Agile and Open Methodology}{44}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Appendix B: AI Usage}{45}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Appendix C: Annotation Guidelines}{45}{section.6.3}%
+\contentsline {subsection}{\numberline {6.3.1}Translation Alignment and Synset Selection}{45}{subsection.6.3.1}%
+\contentsline {section}{\numberline {6.4}Appendix D: Search Queries and Source Code Examples}{46}{section.6.4}%
+\contentsline {subsection}{\numberline {6.4.1}Search Queries}{46}{subsection.6.4.1}%
+\contentsline {subsubsection}{Latin WordNet Synsets for \textit {castellum}}{46}{section*.28}%
+\contentsline {chapter}{Bibliography}{47}{chapter*.29}%

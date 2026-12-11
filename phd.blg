@@ -1,15 +1,18 @@
 [0] Config.pm:328> INFO - This is Biber 2.21
 [0] Config.pm:331> INFO - Logfile is 'phd.blg'
-[43] biber:342> INFO - === Mon Oct 26, 2026, 16:08:48
-[53] Biber.pm:421> INFO - Reading 'phd.bcf'
-[100] Biber.pm:1002> INFO - Found 71 citekeys in bib section 0
-[111] Biber.pm:4487> INFO - Processing section 0
-[117] Biber.pm:4678> INFO - Looking for bibtex file 'lit.bib' for section 0
-[119] bibtex.pm:1713> INFO - LaTeX decoding ...
-[214] bibtex.pm:1519> INFO - Found BibTeX data source 'lit.bib'
-[668] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
-[668] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[668] Biber.pm:4307> INFO - Sorting list 'nyt/global//global/global/global' of type 'entry' with template 'nyt' and locale 'en-US'
-[668] Biber.pm:4313> INFO - No sort tailoring available for locale 'en-US'
-[716] bbl.pm:676> INFO - Writing 'phd.bbl' with encoding 'UTF-8'
-[745] bbl.pm:779> INFO - Output to phd.bbl
+[31] biber:342> INFO - === Fri Dec 11, 2026, 16:55:26
+[38] Biber.pm:421> INFO - Reading 'phd.bcf'
+[75] Biber.pm:1002> INFO - Found 84 citekeys in bib section 0
+[83] Biber.pm:4487> INFO - Processing section 0
+[88] Biber.pm:4678> INFO - Looking for bibtex file 'lit.bib' for section 0
+[90] bibtex.pm:1713> INFO - LaTeX decoding ...
+[168] bibtex.pm:1519> INFO - Found BibTeX data source 'lit.bib'
+[560] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[560] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[560] Biber.pm:4307> INFO - Sorting list 'nyt/global//global/global/global' of type 'entry' with template 'nyt' and locale 'en-US'
+[560] Biber.pm:4313> INFO - No sort tailoring available for locale 'en-US'
+[603] bbl.pm:676> INFO - Writing 'phd.bbl' with encoding 'UTF-8'
+[628] bbl.pm:779> INFO - Output to phd.bbl
+[629] Biber.pm:132> WARN - ISBN '2522-2686' in entry 'farinaPREMOVELiLaIntegrating2026' is invalid - run biber with '--validate_datamodel' for details.
+[629] Biber.pm:132> WARN - ISBN '978-3-540-43219-7 978-3-540-45715-2' in entry 'banerjeeAdaptedLeskAlgorithm2002' is invalid - run biber with '--validate_datamodel' for details.
+[629] Biber.pm:134> INFO - WARNINGS: 2

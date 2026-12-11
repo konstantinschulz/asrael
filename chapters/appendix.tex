@@ -1,0 +1,75 @@
+\chapter{Appendix}
+\section{Appendix A: Agile and Open Methodology}
+\label{sec:appendixA}
+This study will follow an approach which is borrowed from computer science, namely the agile methodology for software development \parencite[32]{fowlerAgileManifesto2001}. Coding will be used to establish a proof of concept for this study by implementing the discussed models and testing them on real-world corpus data. Furthermore, the basic notion of incremental and iterative progress also applies to the way the models themselves are being created: The dissertation will see a range of approaches and considerations being applied for various purposes, which reflects my own thoughts about the detection of semantic relations growing from initial, very basic foundations (e.g. plain contingency tables) to more complex environments of semantic study. The application of agile methodology to linguistic research is motivated not just by the related coding activities, but also by the similarities between dissertations and software products: In this view, a dissertation can be seen as a product to be delivered to customers, i.e. the research community. The analogy is enhanced further by the overlapping quality factor of openness: Dissertations are necessarily products of open science in much the same way as open source software is the product of other communities sharing the desire for unrestricted public access to creative commons \parencite[518]{garcia-penalvoOpenKnowledgeManagement2010}. 
+
+To demonstrate the viability of this transfer, the dissertation is split into various modules, separating, e.g., the bibliography from the rest of the documents and employing cross-references to put it all together for presentational purposes. These modules are, to some extent, directly visible in the sense of multiple source files that may be compiled to form a more complex document. Also, they are all publicly accessible at \href{https://github.com/konstantinschulz/asrael} and subject to version control, thus enabling readers to trace the resulting thoughts back to their very roots. Eventually, the reason to make all these considerations explicit is not so much to suggest a high quality of the work process, but rather to emphasize their possibly tremendous influence on the results and how they are gathered.
+
+\section{Appendix B: AI Usage}
+\label{sec:appendixB}
+Generative AI (Claude Opus 5.5 as provided in Anthropic's Claude Code) was used to 
+\begin{itemize}
+    \item summarize intermediate stages of the research for gaining a better understanding of the overall progress. The AI was prompted to provide summaries of the current state of the research, which were then used to inform further analysis and decision-making. This approach has allowed for a more efficient and effective research process, as it has enabled the researcher to focus on the most relevant aspects of the data.
+    \item spot mathematical calculation errors in the code. The AI was prompted to review the code and identify any potential errors or inconsistencies in the mathematical calculations. Its output was used by the researcher to thoroughly check the highlighted calculations and ensure their correctness.
+    \item write source code for the implementation of pre-designed annotation tasks, including data preprocessing, calculation of metrics, and graphical annotation interfaces.
+    \item pre-annotate the evaluation data for translation alignment in chapter \ref{subsec:translationAlignment}. Every annotation was reviewed and corrected by the researcher afterwards, so full responisibility for the results remains with the human.
+\end{itemize}
+
+\section{Appendix C: Annotation Guidelines}
+\label{sec:appendixAnnotationGuidelines}
+
+\subsection{Translation Alignment and Synset Selection}
+\label{subsec:translationAlignmentWithSynsets}
+At most one noun token per PROIEL sentence and per parallel unit is analyzed, including unaligned tokens (for recall). The first 15 tokens were judged entirely manually, the other 135 semi-automatically, i.e., with a manual check of the automatic annotations. Judgements are made in a custom offline HTML page on 
+\begin{enumerate}
+    \item alignment: correct / partial / wrong / missed / correctly unaligned, and
+    \item sense selection: correct synset selected / only wrong ones / nothing selected although one fits / no synset fits.
+\end{enumerate}
+The rules in detail:
+\begin{itemize}
+    \item Added articles/possessives in the translation alignment are tolerated.
+    \item `many\_to\_one' relationships are annotated only if all Latin words of a multiword correspondence are aligned, otherwise `partial'.
+    \item `unit\_misaligned' is annotated for failures of the sentence alignment, e.g., if the aligned English sequence stops midway through the Latin sentence.
+    \item A synset fits if the annotator accepts it as the best available WordNet sense in context (the translator's rendering counts if it matches such a synset).
+    \item The sense judgment follows from the columns `fitting\_synsets', `wrong\_selected\_synsets', `correct\_selected\_count', and `selected\_count'.
+\end{itemize}
+
+\section{Appendix D: Search Queries and Source Code Examples}
+\label{sec:appendixQueriesCode}
+
+\subsection{Search Queries}
+
+\subsubsection{Latin WordNet Synsets for \textit{castellum}}
+\label{subsubsec:queryCastellum}
+\begin{verbatim}
+    PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+    PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+    PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+    SELECT DISTINCT ?synsetId ?definition WHERE {
+        ?entry a ontolex:LexicalEntry ; rdfs:label ?label ; ontolex:sense ?sense .
+        FILTER(LCASE(STR(?label)) = "castellum")
+        ?sense ontolex:isLexicalizedSenseOf ?synset .
+        FILTER(STRENDS(STR(?synset), "-n"))
+        BIND(STRAFTER(STR(?synset), "/LexicalConcept/") AS ?synsetId)
+        OPTIONAL { ?synset skos:definition ?definition }
+    }
+    ORDER BY ?synsetId
+\end{verbatim}
+
+Result:
+
+\begin{tabular}{@{}ll@{}}
+\toprule
+Synset ID & Definition \\
+\midrule
+02983900-n & a large building formerly occupied by a ruler and fortified against attack \\
+03176022-n & a structure used to defend against attack \\
+03390857-n & a fortified defensive structure \\
+03425469-n & a fortified military post where troops are stationed \\
+04085686-n & tank used for collecting and storing a liquid (as water or oil) \\
+04198638-n & a structure that provides privacy and protection from danger \\
+04348013-n & a strongly fortified defensive structure \\
+08661508-n & a safe place \\
+\bottomrule
+\end{tabular}

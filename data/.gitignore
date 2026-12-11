@@ -1,7 +1,9 @@
 .idea/
 backup/
+latinwordnet_revision_lila/
 plots/
 sense_embeddings/
+whitakers_words/
 proiel_conllu.pickle
 sense_inventory*.pickle
-
+dynamic_lexicon/

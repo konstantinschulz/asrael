@@ -4,10 +4,12 @@ import random
 import statistics
 from collections import Counter, defaultdict
 
-data_dir = os.path.join(os.path.abspath(".."), "data")
+from tqdm import tqdm
+
+data_dir = os.path.join(os.path.abspath(".."), "data", "proiel_conllu")
 sents_lemmatized: list[list[str]] = []
 # extract lemma counts from the all CONLL-U files in the given directory
-for f in sorted(glob.glob(os.path.join(data_dir, "*.conllu"))):
+for f in tqdm(sorted(glob.glob(os.path.join(data_dir, "*.conllu")))):
     current = []
     for line in open(f, encoding="utf8"):
         line = line.rstrip("\n")
@@ -27,7 +29,9 @@ for f in sorted(glob.glob(os.path.join(data_dir, "*.conllu"))):
     if current:
         sents_lemmatized.append(current)
 sentence_lengths = [len(s) for s in sents_lemmatized]
-print(f"Standard deviation of sentence lengths: {statistics.stdev(sentence_lengths):.2f}")
+print(
+    f"Standard deviation of sentence lengths: {statistics.stdev(sentence_lengths):.2f}"
+)
 token_count = sum(sentence_lengths)
 sentence_count = len(sents_lemmatized)
 lemma_counter = Counter(lemma for sent in sents_lemmatized for lemma in sent)

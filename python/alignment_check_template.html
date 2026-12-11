@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alignment Check</title>
+<style>
+  :root {
+    --background: #f7f6f2; --surface: #ffffff; --text: #1f1f1d; --muted: #6b6a64; --border: #dddbd2;
+    --target: #f2c14e; --target-text: #1f1f1d; --aligned: #cfe3f7; --hover: #e7dcf5; --accent: #2f6db3;
+    --done: #3d8c5a; --warning: #b5542f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background: #18181a; --surface: #222225; --text: #e8e6e1; --muted: #9c9a93; --border: #3a3a3e;
+      --target: #c99a2e; --target-text: #111; --aligned: #2c4a6b; --hover: #4a3b5e; --accent: #7fb0ea;
+      --done: #6cbf8a; --warning: #e08a63;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--background); color: var(--text);
+         font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 20px 16px 60px; }
+  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+  h1 { font-size: 20px; margin: 0; }
+  .progress { color: var(--muted); font-size: 14px; }
+  .progress-bar { height: 6px; background: var(--border); border-radius: 3px; margin: 10px 0 18px; overflow: hidden; }
+  .progress-bar div { height: 100%; background: var(--done); width: 0; transition: width .2s; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px;
+          margin-bottom: 14px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--muted); }
+  .meta strong { color: var(--text); font-weight: 600; }
+  .label { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 6px; }
+  .sentence { font-size: 17px; line-height: 2; word-wrap: break-word; }
+  .word { padding: 1px 2px; border-radius: 4px; cursor: default; }
+  .word.target { background: var(--target); color: var(--target-text); font-weight: 600; }
+  .word.aligned { background: var(--aligned); }
+  .word.hover { background: var(--hover); }
+  .word.unaligned-latin { text-decoration: underline dotted var(--muted); }
+  .proiel { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  .status { display: inline-block; font-size: 13px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--border); }
+  .synsets { margin: 6px 0 0; padding: 0; list-style: none; }
+  .synsets li { padding: 5px 0; border-top: 1px solid var(--border); font-size: 14px; }
+  .synsets li:first-child { border-top: none; }
+  .synset-id { font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted); }
+  .names { font-weight: 600; }
+  .selected-mark { color: var(--done); font-weight: 700; }
+  .fits { font-size: 12px; color: var(--muted); margin-right: 8px; white-space: nowrap; }
+  details summary { cursor: pointer; color: var(--accent); font-size: 14px; margin-top: 8px; }
+  fieldset { border: none; padding: 0; margin: 0 0 14px; }
+  legend { font-weight: 600; margin-bottom: 6px; }
+  .options { display: flex; flex-wrap: wrap; gap: 8px; }
+  .options label { border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; cursor: pointer;
+                   font-size: 14px; background: var(--background); }
+  .options input { margin-right: 6px; }
+  .options label:has(input:checked) { border-color: var(--accent); outline: 2px solid var(--accent); }
+  .key { font-family: ui-monospace, monospace; font-size: 11px; color: var(--muted); margin-left: 4px; }
+  input[type=text] { width: 100%; padding: 7px 9px; border: 1px solid var(--border); border-radius: 6px;
+                     background: var(--background); color: var(--text); font: inherit; }
+  .row { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; }
+  @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button { font: inherit; font-size: 14px; padding: 7px 14px; border-radius: 7px; border: 1px solid var(--border);
+           background: var(--surface); color: var(--text); cursor: pointer; }
+  button.primary { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+  .spacer { flex: 1; }
+  .hint { font-size: 13px; color: var(--muted); }
+  .warning { color: var(--warning); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Alignment check</h1>
+    <span class="progress" id="progress"></span>
+  </header>
+  <div class="progress-bar"><div id="progress-fill"></div></div>
+  <p class="warning" id="storage-warning" hidden>The browser does not allow saving here. Download the TSV before
+    closing the page.</p>
+
+  <section class="card">
+    <div class="meta" id="meta"></div>
+  </section>
+
+  <section class="card">
+    <p class="label">Latin (Dynamic Lexicon unit; hover over a word to see its alignment)</p>
+    <div class="sentence" id="latin"></div>
+    <div class="proiel" id="proiel"></div>
+  </section>
+
+  <section class="card">
+    <p class="label">English</p>
+    <div class="sentence" id="english"></div>
+  </section>
+
+  <section class="card">
+    <p class="label">Synsets of the lemma <span id="status"></span></p>
+    <p class="hint">Tick "fits" for every synset that describes the meaning of the token in this context.</p>
+    <ul class="synsets" id="selected-synsets"></ul>
+    <details id="other-synsets-box"><summary id="other-synsets-summary"></summary>
+      <ul class="synsets" id="other-synsets"></ul></details>
+    <p class="hint" id="synset-counts"></p>
+  </section>
+
+  <section class="card">
+    <fieldset>
+      <legend>1. Alignment of the highlighted Latin noun</legend>
+      <div class="options" id="alignment-options"></div>
+    </fieldset>
+    <fieldset>
+      <legend>2. Sense selection</legend>
+      <div class="options" id="sense-options"></div>
+      <p class="warning" id="consistency-warning" hidden>This judgment does not match the synsets marked as
+        fitting.</p>
+    </fieldset>
+    <div class="row">
+      <label>Correct English (optional)<input type="text" id="correct-english"></label>
+      <label>Comment<input type="text" id="comment"></label>
+    </div>
+  </section>
+
+  <nav>
+    <button id="previous">← Previous</button>
+    <button id="next">Next →</button>
+    <button id="next-open">Next unjudged</button>
+    <span class="spacer"></span>
+    <label class="hint"><input type="file" id="import" accept=".tsv,.txt" hidden>
+      <button type="button" id="import-button">Import TSV</button></label>
+    <button class="primary" id="download">Download TSV</button>
+  </nav>
+  <p class="hint">Keys: 1–7 alignment, a/s/d/f sense, ← → navigate. Judgments are saved in this browser.</p>
+</main>
+<script>
+const sampleData = /*SAMPLE_DATA*/null;
+const alignmentOptions = [
+  ["correct", "correct"], ["partial", "partly correct (extra or missing words)"], ["wrong", "wrong"],
+  ["missed", "not aligned, but a translation exists"], ["correctly_unaligned", "not aligned, no translation exists"],
+  ["many_to_one", "one English unit for several Latin words, all aligned"],
+  ["unit_misaligned", "translation outside the English unit (sentence alignment)"]];
+const senseOptions = [
+  ["correct_selected", "a correct synset is selected"], ["only_wrong_selected", "only wrong synsets selected"],
+  ["fitting_synset_missed", "nothing selected, but a synset fits"], ["no_synset_fits", "no synset of the lemma fits"]];
+const alignmentKeys = ["1", "2", "3", "4", "5", "6", "7"];
+const senseKeys = ["a", "s", "d", "f"];
+const judgmentFields = ["alignment_judgment", "sense_judgment", "fitting_synsets", "wrong_selected_synsets",
+                        "correct_selected_count", "correct_english", "comment"];
+const storageKey = "alignment-check-" + sampleData.file_stem;
+const items = sampleData.items;
+let judgments = {};
+let currentIndex = 0;
+
+function loadJudgments() {
+  try {
+    const stored = window.localStorage.getItem(storageKey);
+    if (stored) judgments = JSON.parse(stored);
+  } catch (error) {
+    document.getElementById("storage-warning").hidden = false;
+  }
+}
+
+function saveJudgments() {
+  try {
+    window.localStorage.setItem(storageKey, JSON.stringify(judgments));
+  } catch (error) {
+    document.getElementById("storage-warning").hidden = false;
+  }
+}
+
+function getJudgment(sampleId) {
+  if (!judgments[sampleId]) judgments[sampleId] = {};
+  // judgments saved by an older version of this page lack the newer fields
+  for (const field of judgmentFields) judgments[sampleId][field] ??= "";
+  return judgments[sampleId];
+}
+
+function getFittingSynsets(judgment) {
+  return judgment.fitting_synsets.split(/[,\s]+/).filter(synset => synset);
+}
+
+// the sense judgment that follows from the selected synsets and those marked as fitting
+function deriveSenseJudgment(item, fittingSynsets) {
+  const selectedSynsets = item.selected_synsets.map(synset => synset.id);
+  if (selectedSynsets.some(synset => fittingSynsets.includes(synset))) return "correct_selected";
+  if (selectedSynsets.length) return "only_wrong_selected";
+  return fittingSynsets.length ? "fitting_synset_missed" : "no_synset_fits";
+}
+
+function setFitting(item, synsetId, fits) {
+  const judgment = getJudgment(item.sample_id);
+  const allSynsets = [...item.selected_synsets, ...item.other_synsets].map(synset => synset.id);
+  const fittingSynsets = new Set(getFittingSynsets(judgment));
+  if (fits) fittingSynsets.add(synsetId); else fittingSynsets.delete(synsetId);
+  const orderedFittingSynsets = allSynsets.filter(synset => fittingSynsets.has(synset));
+  const selectedSynsets = item.selected_synsets.map(synset => synset.id);
+  judgment.fitting_synsets = orderedFittingSynsets.join(", ");
+  judgment.wrong_selected_synsets = selectedSynsets.filter(synset => !fittingSynsets.has(synset)).join(", ");
+  judgment.correct_selected_count = String(selectedSynsets.filter(synset => fittingSynsets.has(synset)).length);
+  // with no fitting synset left, 'only wrong selected' and 'no synset fits' need an explicit decision
+  judgment.sense_judgment = orderedFittingSynsets.length ? deriveSenseJudgment(item, orderedFittingSynsets) : "";
+  saveJudgments();
+  render();
+}
+
+function isComplete(sampleId) {
+  const judgment = judgments[sampleId];
+  return judgment && judgment.alignment_judgment && judgment.sense_judgment;
+}
+
+function isConsistent(item) {
+  const judgment = getJudgment(item.sample_id);
+  return !judgment.sense_judgment ||
+    judgment.sense_judgment === deriveSenseJudgment(item, getFittingSynsets(judgment));
+}
+
+function element(tag, className, text) {
+  const created = document.createElement(tag);
+  if (className) created.className = className;
+  if (text !== undefined) created.textContent = text;
+  return created;
+}
+
+function renderSynsets(listElement, synsets, selected, sampleItem) {
+  listElement.replaceChildren();
+  const fittingSynsets = getFittingSynsets(getJudgment(sampleItem.sample_id));
+  for (const synset of synsets) {
+    const item = element("li");
+    const fitsLabel = element("label", "fits");
+    const fitsCheckbox = element("input");
+    fitsCheckbox.type = "checkbox";
+    fitsCheckbox.checked = fittingSynsets.includes(synset.id);
+    fitsCheckbox.addEventListener("change", () => setFitting(sampleItem, synset.id, fitsCheckbox.checked));
+    fitsLabel.append(fitsCheckbox, "fits");
+    item.append(fitsLabel);
+    if (selected) item.append(element("span", "selected-mark", "✓ selected "));
+    item.append(element("span", "names", synset.names.join(", ")), " — " + synset.gloss + " ",
+                element("span", "synset-id", synset.id));
+    listElement.append(item);
+  }
+}
+
+function renderOptions(containerId, options, keys, field, item) {
+  const container = document.getElementById(containerId);
+  container.replaceChildren();
+  options.forEach(([value, text], optionIndex) => {
+    const label = element("label");
+    const input = element("input");
+    input.type = "radio";
+    input.name = field;
+    input.value = value;
+    input.checked = getJudgment(item.sample_id)[field] === value;
+    input.addEventListener("change", () => setJudgment(field, value));
+    label.append(input, text, element("span", "key", keys[optionIndex]));
+    container.append(label);
+  });
+}
+
+function setJudgment(field, value) {
+  getJudgment(items[currentIndex].sample_id)[field] = value;
+  saveJudgments();
+  render();
+}
+
+function render() {
+  const item = items[currentIndex];
+  const judgment = getJudgment(item.sample_id);
+  const completeCount = items.filter(candidate => isComplete(candidate.sample_id)).length;
+  document.getElementById("progress").textContent =
+    `Token ${currentIndex + 1} of ${items.length} · ${completeCount} judged`;
+  document.getElementById("progress-fill").style.width = (100 * completeCount / items.length) + "%";
+
+  const meta = document.getElementById("meta");
+  meta.replaceChildren();
+  for (const [name, value] of [["Sample", item.sample_id], ["Lemma", item.lemma], ["Form", item.form],
+                               ["Source", item.source], ["Aligned English", item.aligned_english || "—"]]) {
+    const part = element("span", "", name + ": ");
+    part.append(element("strong", "", value));
+    meta.append(part);
+  }
+
+  const latinContainer = document.getElementById("latin");
+  const englishContainer = document.getElementById("english");
+  latinContainer.replaceChildren();
+  englishContainer.replaceChildren();
+  const targetEnglishPositions = new Set(item.alignment[item.target_latin_position]);
+  const latinPositionsByEnglishPosition = item.english_forms.map(() => []);
+  item.alignment.forEach((englishPositions, latinPosition) =>
+    englishPositions.forEach(englishPosition => latinPositionsByEnglishPosition[englishPosition].push(latinPosition)));
+  const latinWords = item.latin_forms.map((form, latinPosition) => {
+    const word = element("span", "word", form);
+    if (latinPosition === item.target_latin_position) word.classList.add("target");
+    if (/[a-z]/i.test(form) && item.alignment[latinPosition].length === 0) word.classList.add("unaligned-latin");
+    latinContainer.append(word, " ");
+    return word;
+  });
+  const englishWords = item.english_forms.map((form, englishPosition) => {
+    const word = element("span", "word", form);
+    if (targetEnglishPositions.has(englishPosition)) word.classList.add("aligned");
+    englishContainer.append(word, " ");
+    return word;
+  });
+  const highlight = (latinPositions, englishPositions, on) => {
+    latinPositions.forEach(position => latinWords[position].classList.toggle("hover", on));
+    englishPositions.forEach(position => englishWords[position].classList.toggle("hover", on));
+  };
+  latinWords.forEach((word, latinPosition) => {
+    word.addEventListener("mouseenter", () => highlight([latinPosition], item.alignment[latinPosition], true));
+    word.addEventListener("mouseleave", () => highlight([latinPosition], item.alignment[latinPosition], false));
+  });
+  englishWords.forEach((word, englishPosition) => {
+    const latinPositions = latinPositionsByEnglishPosition[englishPosition];
+    word.addEventListener("mouseenter", () => highlight(latinPositions, [englishPosition], true));
+    word.addEventListener("mouseleave", () => highlight(latinPositions, [englishPosition], false));
+  });
+  latinWords[item.target_latin_position].scrollIntoView({block: "nearest"});
+  document.getElementById("proiel").textContent = "PROIEL " + item.proiel_sentence_id + ": " + item.proiel_sentence_text;
+
+  const status = document.getElementById("status");
+  status.replaceChildren(element("span", "status", item.translation_status));
+  renderSynsets(document.getElementById("selected-synsets"), item.selected_synsets, true, item);
+  if (item.selected_synsets.length === 0) {
+    document.getElementById("selected-synsets").replaceChildren(element("li", "hint", "No synset selected."));
+  }
+  renderSynsets(document.getElementById("other-synsets"), item.other_synsets, false, item);
+  const otherFittingCount = item.other_synsets.filter(
+    synset => getFittingSynsets(judgment).includes(synset.id)).length;
+  document.getElementById("other-synsets-summary").textContent =
+    `Other synsets of the lemma (${item.other_synsets.length}, ${otherFittingCount} marked as fitting)`;
+  document.getElementById("other-synsets-box").open = item.selected_synsets.length === 0 || otherFittingCount > 0;
+  document.getElementById("synset-counts").textContent =
+    `Selected: ${item.selected_synsets.length} · correctly selected: ${judgment.correct_selected_count || 0}`;
+  document.getElementById("consistency-warning").hidden = isConsistent(item);
+
+  renderOptions("alignment-options", alignmentOptions, alignmentKeys, "alignment_judgment", item);
+  renderOptions("sense-options", senseOptions, senseKeys, "sense_judgment", item);
+  document.getElementById("correct-english").value = judgment.correct_english;
+  document.getElementById("comment").value = judgment.comment;
+}
+
+function move(step) {
+  currentIndex = Math.min(items.length - 1, Math.max(0, currentIndex + step));
+  render();
+}
+
+function moveToNextOpen() {
+  for (let offset = 1; offset <= items.length; offset++) {
+    const candidateIndex = (currentIndex + offset) % items.length;
+    if (!isComplete(items[candidateIndex].sample_id)) {
+      currentIndex = candidateIndex;
+      render();
+      return;
+    }
+  }
+}
+
+function escapeCell(value) {
+  return String(value ?? "").replace(/[\t\r\n]+/g, " ");
+}
+
+function downloadTsv() {
+  const columnNames = sampleData.tsv_column_names;
+  const lines = [columnNames.join("\t")];
+  for (const item of items) {
+    const judgment = getJudgment(item.sample_id);
+    const row = {...item, ...judgment, selected_count: item.selected_synsets.length,
+                 selected_synsets: item.selected_synsets.map(synset => synset.id + ": " + synset.gloss).join(" | ")};
+    lines.push(columnNames.map(name => escapeCell(row[name])).join("\t"));
+  }
+  const blob = new Blob([lines.join("\n") + "\n"], {type: "text/tab-separated-values"});
+  const link = element("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = sampleData.file_stem + "_judged.tsv";
+  link.click();
+  URL.revokeObjectURL(link.href);
+}
+
+function importTsv(file) {
+  file.text().then(content => {
+    const [headerLine, ...lines] = content.split(/\r?\n/).filter(line => line.trim());
+    const columnNames = headerLine.split("\t");
+    for (const line of lines) {
+      const cells = line.split("\t");
+      const row = Object.fromEntries(columnNames.map((name, index) => [name, cells[index] ?? ""]));
+      if (!items.some(item => item.sample_id === row.sample_id)) continue;
+      const judgment = getJudgment(row.sample_id);
+      for (const field of judgmentFields) {
+        if (row[field]) judgment[field] = row[field];
+      }
+    }
+    saveJudgments();
+    render();
+  });
+}
+
+document.getElementById("previous").addEventListener("click", () => move(-1));
+document.getElementById("next").addEventListener("click", () => move(1));
+document.getElementById("next-open").addEventListener("click", moveToNextOpen);
+document.getElementById("download").addEventListener("click", downloadTsv);
+document.getElementById("import-button").addEventListener("click", () => document.getElementById("import").click());
+document.getElementById("import").addEventListener("change", event => {
+  if (event.target.files.length) importTsv(event.target.files[0]);
+});
+for (const field of ["correct-english", "comment"]) {
+  document.getElementById(field).addEventListener("input", event => {
+    getJudgment(items[currentIndex].sample_id)[field.replace("-", "_")] = event.target.value;
+    saveJudgments();
+  });
+}
+document.addEventListener("keydown", event => {
+  if (event.target.tagName === "INPUT" && event.target.type === "text") return;
+  if (event.key === "ArrowLeft") move(-1);
+  else if (event.key === "ArrowRight") move(1);
+  else if (alignmentKeys.includes(event.key)) {
+    setJudgment("alignment_judgment", alignmentOptions[alignmentKeys.indexOf(event.key)][0]);
+  } else if (senseKeys.includes(event.key)) {
+    setJudgment("sense_judgment", senseOptions[senseKeys.indexOf(event.key)][0]);
+  }
+});
+
+loadJudgments();
+render();
+</script>
+</body>
+</html>

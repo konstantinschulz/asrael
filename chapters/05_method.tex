@@ -55,9 +55,12 @@ If we pad all shorter sentences to an arbitrary upper bound (e.g. the length of 
 %TODO: describe the transformer model (layers, parameters etc.)
 %TODO: explain why positional encoding is important in Latin, even for distributional semantics
 Against this backdrop, normalization of text length is probably just as problematic as the disruptive influence of text length in the first place. Possible alternatives consist in manual ad hoc annotation or trying to circumvent the problem. We will proceed by testing a model of semantic diversity that includes lexical and syntactic cues while also ignoring text length. By training a transformer language model \parencite[9]{vaswaniAttentionAllYou2017} on the raw text of the PROIEL corpus, we build a \gls{CVS} into which single tokens can be embedded. Our implementation uses Positional Encoding \parencite[4]{conneauCrosslingualLanguageModel2019} to explicitly analyze every word's position in a given sequence, thereby including basic syntactic notions in the model. Besides, the aforementioned distributional approach makes the representations lexically predictable, i.e. components of collocations will be represented next to each other in the \gls{CVS}. To corroborate these hypotheses, we evaluate our model on a few arbitrarily selected example sentences from PROIEL that are lexically identical, but differ in their word order (see Table \ref{tableCosSimWordOrder}). As a cross check, we have calculated the cosine similarity between entirely identical sentences and verified that it equals 1, which is the maximum value.
-\begin{table}[ht]
-	\begin{tabular}{p{1.1\linewidth} | p{.06\linewidth}}
-  		Context & Cosine Similarity \\ \hline
+\begin{table}[htbp]
+	\footnotesize
+	\lingset{aboveexskip=-6pt,belowexskip=-9pt,glrightskip=0pt plus .5\hsize}
+	\setlength{\tabcolsep}{4pt}
+	\begin{tabular}{p{.88\linewidth} | r}
+  		Context & \shortstack[r]{Cos.\\sim.} \\ \hline
         \ex[exno=PROIEL 12966]
             	\begingl
             		\gla si \textbf{fu-eri-t} oculus tu-us ... //
@@ -165,9 +168,12 @@ The outlier value for the sentences 13883 and 11010 indicates a strong change in
 
 Lexis, on the other hand, is a much more obvious indicator of semantic differences, especially from a distributional perspective. To compare sentences with identical syntax, we arbitrarily pick examples from PROIEL that are longer than 3 tokens and differ in exactly 1 word, which was replaced by either an entirely different word or by a morphological variant of the same lexeme. Such syntactically almost identical sentences can be compared by computing the cosine similarity of their vector representations. These vectors are aggregated by averaging the vectors for all tokens in the sentence, which is a common strategy \parencite[1]{adiFinegrainedAnalysisSentence2016}. Again, as a cross check, we make sure that the cosine similarity for completely identical input sentences is almost at the maximum value. Then, we proceed to compare each sentence to its syntactical twin where 1 token was replaced (see Table \ref{tableCosSimWordSubstitution}).
 %TODO: Synonymie zwischen initium und principium genauer erklären >> syntaktische Unterschiede?
-\begin{table}[ht]
-	\begin{tabular}{p{1.1\linewidth} | p{.06\linewidth}}
-  		Context & Cosine Similarity \\ \hline
+\begin{table}[htbp]
+	\footnotesize
+	\lingset{aboveexskip=-7pt,belowexskip=-11pt,glrightskip=0pt plus .5\hsize}
+	\setlength{\tabcolsep}{4pt}
+	\begin{tabular}{p{.88\linewidth} | r}
+  		Context & \shortstack[r]{Cos.\\sim.} \\ \hline
 	\ex[exno=PROIEL 34155]
             	\begingl
             		\gla ego sum Alpha et Omega \textbf{initium} et finis //
@@ -294,7 +300,7 @@ Finding empirical evidence for co-hyponymy is rather difficult in small text cor
 
 Building on our heuristic approach from above, we may fine-tune the procedure by considering only the cases where at least one of the two replaced words is a noun, and by excluding all sentence pairs with mere morphological inflection instead of lexical substitution (see Table \ref{tableCosSimWordSubstitutionNouns}). 
 
-\begin{table}[ht]
+\begin{table}[htbp]
 	\begin{tabular}{p{\linewidth}}
     \ex[exno=PROIEL 60041]
             \begingl
@@ -401,7 +407,9 @@ Finally, example six from Table \ref{tableCosSimWordSubstitutionNouns} leads us 
 
 Using the additional syntactic constraint of functional equivalence, we obtain, in addition to the results showed in Table \ref{tableCosSimWordSubstitutionNouns}, a list of further potential co-hyponyms (see Table \ref{tableAlmostIdenticalPROIELsentencesEquivalentSyntax}). From that new collection of results, we can quickly identify three cases (examples 1, 4 and 5) of near-synonymy. There is but a very narrow difference between the respective terms for bed, speech and inscription in these specific contexts. In example 4, we may note that, in the Latin WordNet, \textit{sermo} `talk' and \textit{verbum} `word' share a common hypernym synset\footnote{\url{https://latinwordnet.exeter.ac.uk/api/synsets/n/00019671/}.} at the third and fourth layer, respectively, of their hypernymy chain. Intuitively, we may think that their semantic distance (as indicated by their theoretical hypernymy chains) is rather moderate. However, as these text passages show us, the two can be almost indistinguishable in very specific contexts, such as being used in variations of a \textit{figura etymologica} where a major function of the accusative object is to intensify the verbal semantics \parencite[438]{mengeLehrbuchLateinischenSyntax2009}. Besides, we need to keep in mind that WordNet is a largely intuitive and theoretical resource, which may very well be contradictory to what we actually find in Latin language use. 
 
-\begin{table}[ht]
+\begin{table}[htbp]
+	\small
+	\lingset{aboveexskip=-7pt,belowexskip=-11pt}
 	\begin{tabular}{p{\linewidth}}
     \ex[exno=PROIEL 62941]
         \begingl
@@ -507,7 +515,7 @@ Besides those general considerations, we may also note that both terms have stri
 
 \section{Measuring Semantic Distance}
 While we decided to consider, in principle, any semantic distance as eligible for hyponymy relations, we will nevertheless try to leverage measurements of such distance to improve our detection heuristics. One way of operationalizing semantic distance in a distributional framework lies in the comparison of lexical contexts in a syntactically confined space, such as segment-level token co-occurrences in a text corpus. This kind of approach will typically leave us with thousands of pairwise distributions to be assessed. To do so in a systematic manner, we need a suitable statistical methodology, in the form of \gls{DSM}s. One highly relevant \gls{NLP} task in that regard is language modeling. Traditional approaches have been around since at least 1980 \parencite[1270]{rosenfeldTwoDecadesStatistical2000} and, more recently, include combinations of pre-training and fine-tuning \parencite[1547]{hintonFastLearningAlgorithm2006}, which have been overwhelmingly popular since the emergence of ever larger language models \parencites{devlinBERTPretrainingDeep2019}{lewisBartDenoisingSequencetosequence2019}{songMassMaskedSequence2019}{ben-davidPERLPivotbasedDomain2020}{chungRethinkingEmbeddingCoupling2020}{joshiSpanBERTImprovingPretraining2020}{kaleNmT5IsParallelData2021}{luKELMKnowledgeEnhanced2021}{wangERNIE30Titan2021}{zouControllableGenerationPretrained2021}{cuiPERTPretrainingBERT2022}{zhangOPTOpenPretrained2022}. However, reusing pre-trained models is not always an option in corpus linguistics. Since we are interested in semantics as evident from the PROIEL corpus, we must not use models with external information because it would contaminate (and possibly override) the distributional information contained in our relatively small text collection. 
-%TODO: replace OPT with an encoder decoder model like BERT, because its token embeddings are more suitable for hyponymy detection
+%TODO: replace OPT with a bidirectional encoder model like BERT, because its token embeddings are more suitable for hyponymy detection
 Thus, we proceed by reusing the existing OPT model architecture \parencite{zhangOPTOpenPretrained2022}, but training from scratch instead of reusing random readily available parameters. 
 
 Following recent standard practice, we provide a model card \parencite[222]{mitchellModelCardsModel2019} for our trained model, based on the official information provided by Meta for OPT and Llama\footnote{\url{https://huggingface.co/facebook/opt-350m}; \url{https://github.com/facebookresearch/llama/blob/main/MODEL_CARD.md}}:
@@ -562,7 +570,7 @@ Option 2 would work nicely in our confined setup, but fails to generalize to uns
 
 Using the updated model and tokenizer, we obtain the cosine similarities for the text pairs provided in tables \ref{tableCosSimWordSubstitutionNouns} and \ref{tableAlmostIdenticalPROIELsentencesEquivalentSyntax} (see Table \ref{tab:cosSim1TokChangedProiel}). By sorting the similarity values in descending order, we get the direct visual impression of an inverted pyramid shape, which indicates a correlation of cosine similarity with text length, a well-known problem in research on semantic comparisons of longer texts \parencite[40]{singhalModernInformationRetrieval2001}. A quick statistical analysis reveals Pearson's correlation coefficient to be 0.57 for the cosine values and the pairwise mean character count, which can be interpreted as a solid positive correlation. Conceptually, this is not necessarily what we want: longer texts can be semantically more precise than shorter ones, thus not suggesting disregard for the purpose of hyponymy detection solely based on their length per se.
 
-\begin{table}[ht]
+\begin{table}[htbp]
     \centering
     % move entire table to the left, so all texts are displayed correctly
     \hspace*{-3cm}
@@ -640,7 +648,7 @@ Besides, it is worth noting that burstiness often results from a topical focus, 
 	\item Assuming open choice, we keep the length of each sentence and the token frequencies fixed, but shuffle the tokens randomly across all sentences. Now, the chance of a specific token occurring in a specific sentence is $1 / 217,797$ per slot, which gets multiplied by the sentence length (in terms of token count). For a sentence with 11 tokens (which is the average sentence length in PROIEL), the chance of a specific lemma occurring in that sentence is $11 / 217,797 = 5.1e-5$. The occurrence of a second token with the same lemma in that sentence is then $(11 - 1) / (217,797 - 1) = 4.6e-5$. 1 is subtracted from the sentence length because one other slot is already taken by the first occurrence of the lemma, and 1 is also subtracted from the token count because one of the tokens has already been placed. Using this pattern, we can run the following calculation for every sentence in the corpus:
 	
 	$\frac{sentence\_length * (sentence\_length - 1)}{token\_count * (token\_count - 1)}$
-    \item Applying this formula to the observed average sentence length in PROIEL (11 tokens) and multiplying by sentence count (19,335), we get a theoretical probability of 4e-5 per Dis Legomenon: Thus, we would expect only 0.05 (i.e., basically none) of the 1,271 Dis Legomena to occur twice in the same sentence. The observed value is about 727 times higher.\footnote{Note that using the average sentence length is only a rough approximation. In fact, due to the high variance in sentence length (standard deviation of 9.4 tokens) and the associated inspection paradox \parencite[2]{palInspectionParadoxStochastic2022}, a random token tends to land in a longer-than-average sentence. To arrive at a more robust representation of that mechanism, we need to actually apply the given formula to every single sentence and consider its individual length, then sum the results for all sentences. This way, we get a probability of 0.10 in the end, shrinking the gap between observation and expectation to a factor of 364, which is about half as large as the rough approximation given above.} A permutation test corroborates this: when shuffling all tokens randomly across the existing sentences 1,000 times (thus preserving both lemma frequencies and sentence lengths), we never observe more than 3 such Dis Legomena in any given hypothetical corpus variant.
+    \item Applying this formula to the observed average sentence length in PROIEL (11 tokens) and multiplying by sentence count (19,335), we get a theoretical probability of 4e-5 per Dis Legomenon: Thus, we would expect only 0.05 (i.e., basically none) of the 1,271 Dis Legomena to occur twice in the same sentence. The observed value is about 727 times higher.\footnote{Note that using the average sentence length is only a rough approximation. In fact, due to the high variance in sentence length (standard deviation of 9.5 tokens) and the associated inspection paradox \parencite[2]{palInspectionParadoxStochastic2022}, a random token tends to land in a longer-than-average sentence. To arrive at a more robust representation of that mechanism, we need to actually apply the given formula to every single sentence and consider its individual length, then sum the results for all sentences. This way, we get an expexcted count of 0.10 in the end, shrinking the gap between observation and expectation to a factor of 364, which is about half as large as the rough approximation given above.} A permutation test corroborates this: when shuffling all tokens randomly across the existing sentences 1,000 times (thus preserving both lemma frequencies and sentence lengths), we never observe more than 3 such Dis Legomena in any given hypothetical corpus variant.
 \end{itemize}
 
 The immense deviation from our expectations leads to the conclusion that the open-choice principle is not a good model for lexis in sentences of this Latin corpus. We may even go further and argue that many statistical measures cannot be reasonably applied to language corpora because their mathematical preconditions are not met by the data \parencite[110]{shadrovaMeasuringCoselectionalConstraint2020}. In particular, the words in a corpus are not distributed evenly and their relative frequencies do not converge after a certain amount of text or time \parencite[5]{debowskiNaturalLanguagePerigraphic2018}.
@@ -782,3 +790,87 @@ All merged clusters consist of usage contexts for the same lemma, i.e., there ar
 %\caption{Frequency distribution of hyponym lemmata in the Corpus Corporum (plain text)}
 %\label{figure:frequencyDistributionHyponymsCCplain}
 %\end{figure}
+
+\section{Diagnosing Latin Nominal Hyponyms in Practice}
+When we try to annotate hyponymy in Latin texts, we could just read it sentence by sentence and mark the hyponyms. However, this is not a very efficient approach, especially for longer texts. Instead, we may rely on more systematic approaches, such as diagnostic frames that have a long tradition of being used for hyponymy detection \parencite{cruseLexicalSemantics1986}: In English, we can use placeholder utterances like \textit{An X is a kind/type of Y} \parencite[137]{cruseLexicalSemantics1986} to check if two words are in a hyponymic relationship. An important precondition is that the substitution of lexemes does not violate the syntax and grammaticality of the sentence.
+
+In Latin, we can use a similar approach, but we have to take into account the rich morphology of the language. For example, we can use frames like \textit{X et alii Y} `X and other Y' to check if two nouns are in a hyponymic relationship. Such concrete operationalizations of hyponymy detection are useful for both human annotators and \gls{AI} models, as they provide a clear and systematic way to identify hyponymic relationships in text.
+
+While we already outlined the general problem of \gls{WSI} as a prerequisite for hyponymy detection, we will first focus on establishing a prototypical full workflow, before addressing specific steps in detail. One way to tackle the problem is to extract synsets from the Latin WordNet and use them as a deductive guideline for \gls{WSD}, thus postponing the cleaner (but also more complex) \gls{WSI} to a later stage. Given a specific lemma in our PROIEL corpus, we can extract all of its synsets from the Latin WordNet and use them to identify potential hyponyms. Since we want the \gls{WSD} to be contextual, we need to pick one of the available synsets for the lemma in question. Word sense distributions in longer texts are usually quite skewed, almost Zipfian \parencite[259]{lauLearningWordSense2014}. Thus, we could use the most common sense as the default choice to establish a strong baseline.
+
+\subsection{Translation Alignment Between Latin and English}
+\label{subsec:translationAlignment}
+
+How can we advance from here? One classical approach would be to infer \gls{WSD} from parallel corpora \parencite[115f.]{resnikDistinguishingSystemsDistinguishing1999}: Since WordNet synsets have English glosses, we could use translation alignments for English and Latin to identify the most likely sense of a lemma in a given context. However, this approach has limitations, especially for historical languages like Latin, where aligned parallel corpora are rather scarce \parencite[but see][]{yousefAutomaticTranslationAlignment2022,yousefNamedEntityAnnotation2023,soffiantiniCrosslinguisticAnnotationTransfer2024}. Fortunately, three texts from PROIEL have automatic translation alignments in the \href{https://github.com/PerseusDL/dynamic-lexicon/tree/master}{Perseus Dynamic Lexicon} \parencite{bammanComputationalLinguisticsClassical2009}: Caesar, Cicero's letters to Atticus, and the entire Vulgate. The quality of these alignments has not been reported.\footnote{\cite[36]{bertiAncientGreekWordNet2016} offer qualitative insights into the combination of this dataset with the Ancient Greek WordNet, using approaches like the Jaccard algorithm to extract translations in a setup with three languages, with English as the pivot language. \cite[10078]{ghinassiLanguagePivotingParallel2024} note the skewed distribution of lemmas and their implicit word senses in the dataset, which can be an obstacle for downstream \gls{NLP} tasks like \gls{WSD}.} Therefore, we conducted a small-scale evaluation. We randomly\footnote{Randomization was performed with a fixed seed, so the sampling stays deterministically reproducible.} selected 50 noun tokens per text (150 in total) and manually checked their English translations, as well as suitable WordNet synsets for that specific context. An intuitive baseline is to match the synset glosses against the English translations of the Latin noun tokens. Since the translations are assumed to be context-sensitive, choosing the synset in this way should incorporate contextual information to a certain extent. The distribution of the procedure is outlined in Table \ref{tab:wordnetSynsetDistribution}.
+
+\begin{table}[H]
+    \centering
+    \caption{Sampled noun tokens per text and outcome of the automatic synset selection}
+    \label{tab:wordnetSynsetDistribution}
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{lrrrr}
+        \hline
+         & Available & \multicolumn{3}{c}{Sampled tokens} \\
+        \cline{3-5}
+        Text & noun tokens & synset selected & aligned, no synset & not aligned \\
+        \hline
+        Caesar & 5,100 & 33 & 7 & 10 \\
+        \textit{Ad Atticum} & 4,240 & 28 & 15 & 7 \\
+        Vulgate & 15,677 & 35 & 8 & 7 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+During the evaluation, we came across several cases where the synset selection failed, even though the English translation was correct. The reasons for this are manifold:
+\begin{itemize}
+    \item Specific multi-word expressions are not covered by any synset of the lemma in question, e.g., \textit{res publica} `republic' is not covered by any synset of \textit{res} `thing, matter'.
+    \item Homographs are not always separated from the synset of their correlates: \textit{lĭber} `book' is only linked to the synset for \textit{līberi} `children'.
+    \item Lexical semantic change is not always reflected accurately in the Latin WordNet, e.g., \textit{castellum} `village' is not linked to the synset for `village', but only to its older senses like `castle' or `fortress' (see Appendix \ref{subsubsec:queryCastellum}\footnote{All queries for the Latin WordNet were verified against the official version (3.1) running in the LiLa Knowledge Base, accessible at \url{https://lila-erc.eu/sparql/} \parencite[cf.][]{farinaPREMOVELiLaIntegrating2026}.}).
+\end{itemize}
+
+Methodological decisions for the annotation process are documented in the guidelines in Appendix \ref{subsec:translationAlignmentWithSynsets}. Each item in the test set was annotated both by an \gls{LLM} and a human. Cohen's $\kappa$ \parencite[40]{cohenCoefficientAgreementNominal1960} is reported as a proxy for agreement in Table \ref{tab:wordnetSynsetSelectionEvaluationCohensKappa}.
+
+\begin{table}[htbp]
+  \centering
+  \label{tab:wordnetSynsetSelectionEvaluationCohensKappa}
+  \begin{tabular}{l r r}
+    \toprule
+    & unchanged & Cohen's $\kappa$ \\
+    \midrule
+    token alignment             & 148/150 & 0.97 \\
+    sense selection             & 145/150 & 0.94 \\
+    fitting synsets (exact set) & 130/150 & --   \\
+    \bottomrule
+  \end{tabular}
+  \caption{Agreement of the automatic pre-annotation with the manually corrected annotation of the 150 sampled tokens.}
+\end{table}
+
+We use the annotated test set to evaluate various automated baselines for synset selection, which are based on the English translations of the Latin noun tokens. The results are summarized in Table \ref{tab:wordnetSynsetSelectionEvaluation}.
+
+\begin{table}[htbp]
+  \centering
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{>{\stepcounter{tableRow}\raggedright\arraybackslash\thetableRow.~}X rrrrr}
+    \toprule
+    \multicolumn{1}{l}{Method} & \shortstack[r]{Cover-\\age} & \shortstack[r]{Token\\precision} & \shortstack[r]{Token\\recall} & \shortstack[r]{Expected\\accuracy} & \shortstack[r]{Synsets per\\prediction} \\
+    \midrule
+    Random synset & 100 & -- & -- & 15.4 & 1 \\
+    Most frequent English sense in SemCor (no translation) & 99 & 34.9 & 34.7 & 34.3 & 1.01 \\
+    Aligned English word in the gloss (baseline) & 39 & 30.5 & 12.0 & 6.9 & 2.14 \\
+    Aligned English word in the gloss or the usage examples & 58 & 69.0 & 40.0 & 18.8 & 3.36 \\
+    Lesk: whole English sentence vs.\ lemma, gloss and examples (no word alignment) & 91 & 59.9 & 54.7 & 32.7 & 2.50 \\
+    Translation $\rightarrow$ English lemma (the method) & 64 & \textbf{92.7} & 59.3 & 37.2 & 2.67 \\
+    Lemma, or the aligned word in the gloss & 67 & 92.1 & 62.0 & 32.4 & 3.56 \\
+    Lemma, then the most frequent sense among them & 64 & 72.9 & 46.7 & 46.3 & 1.01 \\
+    Translation vs. lemma, then Lesk among them (Lesk alone if nothing is selected) & 91 & 69.3 & \textbf{63.3} & \textbf{47.0} & 2.01 \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Translation-based synset selection compared with baselines on the 150 manually checked noun tokens. Expected accuracy is computed from the tokenwise probability that one synset drawn at random from the prediction fits the token, and then averaged over all tokens; abstentions count as wrong. Precision and recall are computed on the token level, i.e., a token is counted as correct if at least one of the predicted synsets fits it. Predicted synsets are an absolute count, all other columns are percentages. The best scores in relevant columns are highlighted in bold.}
+  \label{tab:wordnetSynsetSelectionEvaluation}
+\end{table}
+
+Choosing a synset randomly (1) would cover all 150 tokens and output exactly one synset per token, but at a rather low expected accuracy that directly depends on the number of available synsets per lemma in the Latin WordNet (15.5 on average, of which multiple may fit for each token). Since the SemCor corpus was annotated with WordNet senses, we can use it to extract the most frequent sense of each English lemma (2). This approach has roughly the same token coverage and and narrow output (1 synset), but much higher expected accuracy.
+
+The next two methods (3 and 4) rely on the aligned English translations of the Latin noun tokens. Method 3 only considers the aligned English word in the gloss of each synset, which is a weak signal. Method 4 also includes empirical signals in the form of usage examples, which dramatically boosts both precision and recall. Using a modified version of the Lesk algorithm (methods 5 and 9; \cite[138f.]{banerjeeAdaptedLeskAlgorithm2002}), we can compare the sentence context of each token to the WordNet data, where WordNet data is a tokenwise combination of lemmas, glosses, and usage examples. This way, we get a high coverage because Lesk can be applied as a fallback in cases where the English translation does not match any of the WordNet data. This is probably also the reason why Lesk-informed approaches tend to yield high tokenwise recall scores.
+
+Our proposed method (6) matches the aligned English translation against the lemmas associated with each available synset for a token. While coverage is merely average, it achieves the highest token precision (92.7\,\%) among all methods. A part of this score can be explained through the relatively high number of predicted synsets (2.67 on average), which increases the chance of hitting at least one of the correct synsets (1.37 on average). Combining this method with the Lesk algorithm (9) improves coverage and yields the best overall performance in terms of expected accuracy and tokenwise recall. Its expected accuracy of 47\,\% means that, on average, for every second token in the evaluation data, the method selects at least one fitting synset. The importance of recall as opposed to precision is case-dependent \parencite[14]{kontgesMeasuringPhilosophyFirst2020} and informed by the concrete research question. In our case, 

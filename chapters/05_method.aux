@@ -4,65 +4,76 @@
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
 \@writefile{toc}{\contentsline {section}{\numberline {5.1}Experimental Setup}{13}{section.5.1}\protected@file@percent }
-\newlabel{functionWordsZipfDistribution}{{5.1}{14}{Experimental Setup}{Item.18}{}}
-\newlabel{high_frequency_hyponyms_for_language_learning}{{5.1}{15}{Experimental Setup}{Item.18}{}}
+\newlabel{functionWordsZipfDistribution}{{5.1}{14}{Experimental Setup}{Item.22}{}}
+\newlabel{high_frequency_hyponyms_for_language_learning}{{5.1}{15}{Experimental Setup}{Item.22}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Average number of types per lemma for Latin, French and German.}}{15}{table.caption.7}\protected@file@percent }
 \providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
 \newlabel{tableTypesPerLemma}{{2}{15}{Average number of types per lemma for Latin, French and German}{table.caption.7}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {5.2}Sensitivity to Lexical and Syntactic Variation}{15}{section.5.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {5.3}Measuring Semantic Distance}{22}{section.5.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3.1}Model Card: Latin OPT}{22}{subsection.5.3.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{Model Details}{22}{section*.12}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Model Architecture for Latin OPT, where `Params' is short for the overall number of model parameters and `LR' represents the initial learning rate.}}{23}{table.caption.13}\protected@file@percent }
-\newlabel{tab:latin_opt_architecture}{{7}{23}{Model Architecture for Latin OPT, where `Params' is short for the overall number of model parameters and `LR' represents the initial learning rate}{table.caption.13}{}}
-\@writefile{toc}{\contentsline {subsubsection}{Intended Use}{23}{section*.14}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{Hardware and Software}{23}{section*.15}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{Training Data}{24}{section*.16}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{Evaluation Results}{24}{section*.17}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{Ethical Considerations and Limitations}{24}{section*.18}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3.2}Cosine Similarity between Segment Pairs}{24}{subsection.5.3.2}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Correlation of cosine similarity and mean pairwise average text length. Each blue dot represents the average pairwise cosine similarity between segment pairs with a given average text length in characters. The red line indicates a linear regression of average cosine similarity and text length.}}{26}{figure.caption.20}\protected@file@percent }
-\newlabel{figure:cosineSimilarityVsTextLength}{{1}{26}{Correlation of cosine similarity and mean pairwise average text length. Each blue dot represents the average pairwise cosine similarity between segment pairs with a given average text length in characters. The red line indicates a linear regression of average cosine similarity and text length}{figure.caption.20}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {5.4}High Variance in Low-Frequency Types: A Case Study on Dis Legomena}{26}{section.5.4}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Number of segments for various amount of text lengths. Text length is presented using a log scale to optimize the view of the distribution for the most frequent cases in PROIEL.}}{27}{figure.caption.21}\protected@file@percent }
-\newlabel{figure:SegmentLengthsProiel}{{2}{27}{Number of segments for various amount of text lengths. Text length is presented using a log scale to optimize the view of the distribution for the most frequent cases in PROIEL}{figure.caption.21}{}}
-\newlabel{firstObservation}{{5.4}{27}{High Variance in Low-Frequency Types: A Case Study on Dis Legomena}{section.5.4}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Correlation of average cosine distance and frequency of occurrence. Each blue dot represents the average cosine distance between all vectors for one lemma. Each vector was computed from one usage context of the lemma in the corpus. The red line indicates a linear regression of average cosine distance and usage frequency.}}{28}{figure.caption.22}\protected@file@percent }
-\newlabel{figure:cosineDistanceVsFrequency}{{3}{28}{Correlation of average cosine distance and frequency of occurrence. Each blue dot represents the average cosine distance between all vectors for one lemma. Each vector was computed from one usage context of the lemma in the corpus. The red line indicates a linear regression of average cosine distance and usage frequency}{figure.caption.22}{}}
-\newlabel{highFrequencyhighPolysemy}{{5.4}{30}{High Variance in Low-Frequency Types: A Case Study on Dis Legomena}{figure.caption.22}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {5.5}Clustering of Contextual Embeddings}{30}{section.5.5}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Correlation of \gls {TTR} and frequency of occurrence. Each blue dot represents a specific type. \gls {TTR}s were calculated only for types that occur at least 10 times in the corpus and have at least 100 tokens in their aggregated usage contexts, i.e., sentences. For the chosen types, a random sample of 100 tokens was selected for the calculation of \gls {TTR} to avoid text length effects. The red line represents a linear regression.}}{31}{figure.caption.23}\protected@file@percent }
-\newlabel{figure:ttr_vs_frequency}{{4}{31}{Correlation of \gls {TTR} and frequency of occurrence. Each blue dot represents a specific type. \gls {TTR}s were calculated only for types that occur at least 10 times in the corpus and have at least 100 tokens in their aggregated usage contexts, i.e., sentences. For the chosen types, a random sample of 100 tokens was selected for the calculation of \gls {TTR} to avoid text length effects. The red line represents a linear regression}{figure.caption.23}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Distribution of cluster size for merged clusters at a similarity threshold of 0.9 . The largest cluster (128 usage contexts) was excluded for better legibility.}}{34}{figure.caption.24}\protected@file@percent }
-\newlabel{figure:cluster_size_distribution}{{5}{34}{Distribution of cluster size for merged clusters at a similarity threshold of 0.9 . The largest cluster (128 usage contexts) was excluded for better legibility}{figure.caption.24}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Cosine similarity for tokens in almost identical sentences from PROIEL. Target tokens are highlighted in bold.}}{35}{table.caption.8}\protected@file@percent }
-\newlabel{tableCosSimWordOrder}{{3}{35}{Cosine similarity for tokens in almost identical sentences from PROIEL. Target tokens are highlighted in bold}{table.caption.8}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Cosine similarity for sentences from PROIEL in which exactly one token was replaced. Replacements and their translations are highlighted in bold.}}{36}{table.caption.9}\protected@file@percent }
-\newlabel{tableCosSimWordSubstitution}{{4}{36}{Cosine similarity for sentences from PROIEL in which exactly one token was replaced. Replacements and their translations are highlighted in bold}{table.caption.9}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Nouns in almost identical sentences from PROIEL. Target tokens are highlighted in bold.}}{37}{table.caption.10}\protected@file@percent }
-\newlabel{tableCosSimWordSubstitutionNouns}{{5}{37}{Nouns in almost identical sentences from PROIEL. Target tokens are highlighted in bold}{table.caption.10}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Nouns in almost identical sentences from PROIEL, with equivalent syntactical structure. Target tokens are highlighted in bold.}}{38}{table.caption.11}\protected@file@percent }
-\newlabel{tableAlmostIdenticalPROIELsentencesEquivalentSyntax}{{6}{38}{Nouns in almost identical sentences from PROIEL, with equivalent syntactical structure. Target tokens are highlighted in bold}{table.caption.11}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Cosine similarities for selected sentence pairs from PROIEL, with target tokens highlighted in bold}}{39}{table.caption.19}\protected@file@percent }
-\newlabel{tab:cosSim1TokChangedProiel}{{8}{39}{Cosine similarities for selected sentence pairs from PROIEL, with target tokens highlighted in bold}{table.caption.19}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Cosine similarity for tokens in almost identical sentences from PROIEL. Target tokens are highlighted in bold.}}{17}{table.caption.8}\protected@file@percent }
+\newlabel{tableCosSimWordOrder}{{3}{17}{Cosine similarity for tokens in almost identical sentences from PROIEL. Target tokens are highlighted in bold}{table.caption.8}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Cosine similarity for sentences from PROIEL in which exactly one token was replaced. Replacements and their translations are highlighted in bold.}}{18}{table.caption.9}\protected@file@percent }
+\newlabel{tableCosSimWordSubstitution}{{4}{18}{Cosine similarity for sentences from PROIEL in which exactly one token was replaced. Replacements and their translations are highlighted in bold}{table.caption.9}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Nouns in almost identical sentences from PROIEL. Target tokens are highlighted in bold.}}{21}{table.caption.10}\protected@file@percent }
+\newlabel{tableCosSimWordSubstitutionNouns}{{5}{21}{Nouns in almost identical sentences from PROIEL. Target tokens are highlighted in bold}{table.caption.10}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Nouns in almost identical sentences from PROIEL, with equivalent syntactical structure. Target tokens are highlighted in bold.}}{24}{table.caption.11}\protected@file@percent }
+\newlabel{tableAlmostIdenticalPROIELsentencesEquivalentSyntax}{{6}{24}{Nouns in almost identical sentences from PROIEL, with equivalent syntactical structure. Target tokens are highlighted in bold}{table.caption.11}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5.3}Measuring Semantic Distance}{26}{section.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3.1}Model Card: Latin OPT}{26}{subsection.5.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{Model Details}{26}{section*.12}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Model Architecture for Latin OPT, where `Params' is short for the overall number of model parameters and `LR' represents the initial learning rate.}}{27}{table.caption.13}\protected@file@percent }
+\newlabel{tab:latin_opt_architecture}{{7}{27}{Model Architecture for Latin OPT, where `Params' is short for the overall number of model parameters and `LR' represents the initial learning rate}{table.caption.13}{}}
+\@writefile{toc}{\contentsline {subsubsection}{Intended Use}{27}{section*.14}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{Hardware and Software}{27}{section*.15}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{Training Data}{28}{section*.16}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{Evaluation Results}{28}{section*.17}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{Ethical Considerations and Limitations}{28}{section*.18}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3.2}Cosine Similarity between Segment Pairs}{28}{subsection.5.3.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Cosine similarities for selected sentence pairs from PROIEL, with target tokens highlighted in bold}}{29}{table.caption.19}\protected@file@percent }
+\newlabel{tab:cosSim1TokChangedProiel}{{8}{29}{Cosine similarities for selected sentence pairs from PROIEL, with target tokens highlighted in bold}{table.caption.19}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Correlation of cosine similarity and mean pairwise average text length. Each blue dot represents the average pairwise cosine similarity between segment pairs with a given average text length in characters. The red line indicates a linear regression of average cosine similarity and text length.}}{30}{figure.caption.20}\protected@file@percent }
+\newlabel{figure:cosineSimilarityVsTextLength}{{1}{30}{Correlation of cosine similarity and mean pairwise average text length. Each blue dot represents the average pairwise cosine similarity between segment pairs with a given average text length in characters. The red line indicates a linear regression of average cosine similarity and text length}{figure.caption.20}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Number of segments for various amount of text lengths. Text length is presented using a log scale to optimize the view of the distribution for the most frequent cases in PROIEL.}}{31}{figure.caption.21}\protected@file@percent }
+\newlabel{figure:SegmentLengthsProiel}{{2}{31}{Number of segments for various amount of text lengths. Text length is presented using a log scale to optimize the view of the distribution for the most frequent cases in PROIEL}{figure.caption.21}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5.4}High Variance in Low-Frequency Types: A Case Study on Dis Legomena}{31}{section.5.4}\protected@file@percent }
+\newlabel{firstObservation}{{5.4}{32}{High Variance in Low-Frequency Types: A Case Study on Dis Legomena}{section.5.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Correlation of average cosine distance and frequency of occurrence. Each blue dot represents the average cosine distance between all vectors for one lemma. Each vector was computed from one usage context of the lemma in the corpus. The red line indicates a linear regression of average cosine distance and usage frequency.}}{32}{figure.caption.22}\protected@file@percent }
+\newlabel{figure:cosineDistanceVsFrequency}{{3}{32}{Correlation of average cosine distance and frequency of occurrence. Each blue dot represents the average cosine distance between all vectors for one lemma. Each vector was computed from one usage context of the lemma in the corpus. The red line indicates a linear regression of average cosine distance and usage frequency}{figure.caption.22}{}}
+\newlabel{highFrequencyhighPolysemy}{{5.4}{34}{High Variance in Low-Frequency Types: A Case Study on Dis Legomena}{figure.caption.22}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Correlation of \gls {TTR} and frequency of occurrence. Each blue dot represents a specific type. \gls {TTR}s were calculated only for types that occur at least 10 times in the corpus and have at least 100 tokens in their aggregated usage contexts, i.e., sentences. For the chosen types, a random sample of 100 tokens was selected for the calculation of \gls {TTR} to avoid text length effects. The red line represents a linear regression.}}{35}{figure.caption.23}\protected@file@percent }
+\newlabel{figure:ttr_vs_frequency}{{4}{35}{Correlation of \gls {TTR} and frequency of occurrence. Each blue dot represents a specific type. \gls {TTR}s were calculated only for types that occur at least 10 times in the corpus and have at least 100 tokens in their aggregated usage contexts, i.e., sentences. For the chosen types, a random sample of 100 tokens was selected for the calculation of \gls {TTR} to avoid text length effects. The red line represents a linear regression}{figure.caption.23}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5.5}Clustering of Contextual Embeddings}{36}{section.5.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Distribution of cluster size for merged clusters at a similarity threshold of 0.9 . The largest cluster (128 usage contexts) was excluded for better legibility.}}{39}{figure.caption.24}\protected@file@percent }
+\newlabel{figure:cluster_size_distribution}{{5}{39}{Distribution of cluster size for merged clusters at a similarity threshold of 0.9 . The largest cluster (128 usage contexts) was excluded for better legibility}{figure.caption.24}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5.6}Diagnosing Latin Nominal Hyponyms in Practice}{39}{section.5.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.6.1}Translation Alignment Between Latin and English}{40}{subsection.5.6.1}\protected@file@percent }
+\newlabel{subsec:translationAlignment}{{5.6.1}{40}{Translation Alignment Between Latin and English}{subsection.5.6.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Sampled noun tokens per text and outcome of the automatic synset selection}}{40}{table.caption.25}\protected@file@percent }
+\newlabel{tab:wordnetSynsetDistribution}{{9}{40}{Sampled noun tokens per text and outcome of the automatic synset selection}{table.caption.25}{}}
+\excnt=1
+\excnt=1
+\newlabel{tab:wordnetSynsetSelectionEvaluationCohensKappa}{{\caption@xref {tab:wordnetSynsetSelectionEvaluationCohensKappa}{ on input line 835}}{41}{Translation Alignment Between Latin and English}{table.caption.26}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Agreement of the automatic pre-annotation with the manually corrected annotation of the 150 sampled tokens.}}{41}{table.caption.26}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Translation-based synset selection compared with baselines on the 150 manually checked noun tokens. Expected accuracy is computed from the tokenwise probability that one synset drawn at random from the prediction fits the token, and then averaged over all tokens; abstentions count as wrong. Precision and recall are computed on the token level, i.e., a token is counted as correct if at least one of the predicted synsets fits it. Predicted synsets are an absolute count, all other columns are percentages. The best scores in relevant columns are highlighted in bold.}}{42}{table.caption.27}\protected@file@percent }
+\newlabel{tab:wordnetSynsetSelectionEvaluation}{{11}{42}{Translation-based synset selection compared with baselines on the 150 manually checked noun tokens. Expected accuracy is computed from the tokenwise probability that one synset drawn at random from the prediction fits the token, and then averaged over all tokens; abstentions count as wrong. Precision and recall are computed on the token level, i.e., a token is counted as correct if at least one of the predicted synsets fits it. Predicted synsets are an absolute count, all other columns are percentages. The best scores in relevant columns are highlighted in bold}{table.caption.27}{}}
 \@setckpt{chapters/05_method}{
-\setcounter{page}{40}
+\setcounter{page}{44}
 \setcounter{equation}{0}
 \setcounter{enumi}{2}
 \setcounter{enumii}{2}
 \setcounter{enumiii}{2}
 \setcounter{enumiv}{0}
-\setcounter{footnote}{8}
+\setcounter{footnote}{11}
 \setcounter{mpfootnote}{0}
 \setcounter{part}{0}
 \setcounter{chapter}{5}
-\setcounter{section}{5}
-\setcounter{subsection}{0}
+\setcounter{section}{6}
+\setcounter{subsection}{1}
 \setcounter{subsubsection}{0}
 \setcounter{paragraph}{0}
 \setcounter{subparagraph}{0}
 \setcounter{figure}{5}
-\setcounter{table}{8}
+\setcounter{table}{11}
 \setcounter{parentequation}{0}
 \setcounter{Maxaffil}{2}
 \setcounter{authors}{1}
@@ -76,7 +87,7 @@
 \setcounter{citetotal}{0}
 \setcounter{multicitecount}{0}
 \setcounter{multicitetotal}{0}
-\setcounter{instcount}{157}
+\setcounter{instcount}{173}
 \setcounter{maxnames}{1}
 \setcounter{minnames}{1}
 \setcounter{maxitems}{3}
@@ -185,11 +196,14 @@
 \setcounter{continuedfloat}{0}
 \excnt=1
 \setcounter{float@type}{4}
-\setcounter{section@level}{1}
-\setcounter{Item}{41}
-\setcounter{Hfootnote}{10}
+\setcounter{section@level}{2}
+\setcounter{Item}{45}
+\setcounter{Hfootnote}{14}
 \setcounter{Hy@AnnotLevel}{0}
-\setcounter{bookmark@seq@number}{16}
+\setcounter{bookmark@seq@number}{18}
+\setcounter{lstnumber}{1}
 \setcounter{LT@tables}{0}
 \setcounter{LT@chunks}{0}
+\setcounter{tableRow}{9}
+\setcounter{lstlisting}{0}
 }

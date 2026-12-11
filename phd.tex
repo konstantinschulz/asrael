@@ -3,7 +3,7 @@
 \documentclass[oneside]{book}
 
 % use this to compile only specific files (overrides \include{chapters/*}) instead of all chapters
-\includeonly{chapters/05_method}
+\includeonly{chapters/05_method,chapters/appendix}
 \PassOptionsToPackage{draft}{graphicx}
 
 % math formulae
@@ -12,6 +12,7 @@
 \usepackage{authblk}
 % bibliography
 \usepackage[backend=biber,maxcitenames=1,sorting=nyt,style=authoryear]{biblatex}
+\usepackage{booktabs}%for horizontal rules in tables
 \usepackage{caption}
 % numbering of figures and tables
 \usepackage{chngcntr}
@@ -27,7 +28,9 @@
 \usepackage{graphicx}%
 % links and references
 \usepackage{hyperref}
+\usepackage{listings}%for documenting code and queries
 \usepackage{soul}
+\usepackage{tabularx}
 % this should be the last imported package
 \usepackage{glossaries}
 \graphicspath{ {figures/} }
@@ -44,7 +47,7 @@
 \lingset{glrightskip=0pt minus \hsize,glhangindent=0em,extraglskip=-.5ex,aboveexskip=-8pt,belowexskip=-12pt}
 % show sections and subsections in the table of contents
 \setcounter{tocdepth}{2}
-
+\newcounter{tableRow}% for tables with enumerated rows
 \input{chapters/glossary}
 
 \begin{document}
@@ -67,21 +70,7 @@ XXXabstractXXX
 \include{chapters/03_nouns}
 \include{chapters/04_hyponymy}
 \include{chapters/05_method}
-
-\chapter{Appendix}
-\section{Appendix A: Agile and Open Methodology}
-\label{sec:appendixA}
-This study will follow an approach which is borrowed from computer science, namely the agile methodology for software development \parencite[32]{fowlerAgileManifesto2001}. Coding will be used to establish a proof of concept for this study by implementing the discussed models and testing them on real-world corpus data. Furthermore, the basic notion of incremental and iterative progress also applies to the way the models themselves are being created: The dissertation will see a range of approaches and considerations being applied for various purposes, which reflects my own thoughts about the detection of semantic relations growing from initial, very basic foundations (e.g. plain contingency tables) to more complex environments of semantic study. The application of agile methodology to linguistic research is motivated not just by the related coding activities, but also by the similarities between dissertations and software products: In this view, a dissertation can be seen as a product to be delivered to customers, i.e. the research community. The analogy is enhanced further by the overlapping quality factor of openness: Dissertations are necessarily products of open science in much the same way as open source software is the product of other communities sharing the desire for unrestricted public access to creative commons \parencite[518]{garcia-penalvoOpenKnowledgeManagement2010}. 
-
-To demonstrate the viability of this transfer, the dissertation is split into various modules, separating, e.g., the bibliography from the rest of the documents and employing cross-references to put it all together for presentational purposes. These modules are, to some extent, directly visible in the sense of multiple source files that may be compiled to form a more complex document. Also, they are all publicly accessible at \href{https://github.com/konstantinschulz/asrael} and subject to version control, thus enabling readers to trace the resulting thoughts back to their very roots. Eventually, the reason to make all these considerations explicit is not so much to suggest a high quality of the work process, but rather to emphasize their possibly tremendous influence on the results and how they are gathered.
-
-\section{Appendix B: AI Usage}
-\label{sec:appendixB}
-Generative AI (Claude Opus 5.5 as provided in Anthropic's Claude Code) was used to 
-\begin{itemize}
-    \item summarize intermediate stages of the research for gaining a better understanding of the overall progress. The AI was prompted to provide summaries of the current state of the research, which were then used to inform further analysis and decision-making. This approach has allowed for a more efficient and effective research process, as it has enabled the researcher to focus on the most relevant aspects of the data.
-    \item spot mathematical calculation errors in the code. The AI was prompted to review the code and identify any potential errors or inconsistencies in the mathematical calculations. Its output was used by the researcher to thoroughly check the highlighted calculations and ensure their correctness.
-\end{itemize}
+\include{chapters/appendix}
 
 \printbibliography[heading=bibintoc]
 

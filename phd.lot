@@ -5,10 +5,13 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {2}{\ignorespaces Average number of types per lemma for Latin, French and German.}}{15}{table.caption.7}%
-\contentsline {table}{\numberline {7}{\ignorespaces Model Architecture for Latin OPT, where `Params' is short for the overall number of model parameters and `LR' represents the initial learning rate.}}{23}{table.caption.13}%
-\contentsline {table}{\numberline {3}{\ignorespaces Cosine similarity for tokens in almost identical sentences from PROIEL. Target tokens are highlighted in bold.}}{35}{table.caption.8}%
-\contentsline {table}{\numberline {4}{\ignorespaces Cosine similarity for sentences from PROIEL in which exactly one token was replaced. Replacements and their translations are highlighted in bold.}}{36}{table.caption.9}%
-\contentsline {table}{\numberline {5}{\ignorespaces Nouns in almost identical sentences from PROIEL. Target tokens are highlighted in bold.}}{37}{table.caption.10}%
-\contentsline {table}{\numberline {6}{\ignorespaces Nouns in almost identical sentences from PROIEL, with equivalent syntactical structure. Target tokens are highlighted in bold.}}{38}{table.caption.11}%
-\contentsline {table}{\numberline {8}{\ignorespaces Cosine similarities for selected sentence pairs from PROIEL, with target tokens highlighted in bold}}{39}{table.caption.19}%
+\contentsline {table}{\numberline {3}{\ignorespaces Cosine similarity for tokens in almost identical sentences from PROIEL. Target tokens are highlighted in bold.}}{17}{table.caption.8}%
+\contentsline {table}{\numberline {4}{\ignorespaces Cosine similarity for sentences from PROIEL in which exactly one token was replaced. Replacements and their translations are highlighted in bold.}}{18}{table.caption.9}%
+\contentsline {table}{\numberline {5}{\ignorespaces Nouns in almost identical sentences from PROIEL. Target tokens are highlighted in bold.}}{21}{table.caption.10}%
+\contentsline {table}{\numberline {6}{\ignorespaces Nouns in almost identical sentences from PROIEL, with equivalent syntactical structure. Target tokens are highlighted in bold.}}{24}{table.caption.11}%
+\contentsline {table}{\numberline {7}{\ignorespaces Model Architecture for Latin OPT, where `Params' is short for the overall number of model parameters and `LR' represents the initial learning rate.}}{27}{table.caption.13}%
+\contentsline {table}{\numberline {8}{\ignorespaces Cosine similarities for selected sentence pairs from PROIEL, with target tokens highlighted in bold}}{29}{table.caption.19}%
+\contentsline {table}{\numberline {9}{\ignorespaces Sampled noun tokens per text and outcome of the automatic synset selection}}{40}{table.caption.25}%
+\contentsline {table}{\numberline {10}{\ignorespaces Agreement of the automatic pre-annotation with the manually corrected annotation of the 150 sampled tokens.}}{41}{table.caption.26}%
+\contentsline {table}{\numberline {11}{\ignorespaces Translation-based synset selection compared with baselines on the 150 manually checked noun tokens. Expected accuracy is computed from the tokenwise probability that one synset drawn at random from the prediction fits the token, and then averaged over all tokens; abstentions count as wrong. Precision and recall are computed on the token level, i.e., a token is counted as correct if at least one of the predicted synsets fits it. Predicted synsets are an absolute count, all other columns are percentages. The best scores in relevant columns are highlighted in bold.}}{42}{table.caption.27}%
 \addvspace {10\p@ }
