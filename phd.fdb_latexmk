@@ -1,22 +1,22 @@
 # Fdb version 4
-["biber phd"] 1797004526.64823 "phd.bcf" "phd.bbl" "phd" 1797004672.43064 0
+["biber phd"] 1797004526.64823 "phd.bcf" "phd.bbl" "phd" 1797005958.61904 0
   "lit.bib" 1797004501.74234 109923 ea05ab44c35111e82e2f022320ce6f9e ""
-  "phd.bcf" 1797004672.25678 116670 69353edf85c12e319e7e5a16258f251d "xelatex"
+  "phd.bcf" 1797005958.46063 116670 69353edf85c12e319e7e5a16258f251d "xelatex"
   (generated)
   "phd.bbl"
   "phd.blg"
   (rewritten before read)
-["cusdep glo gls phd"] 1797004027.50779 "phd.glo" "phd.gls" "phd" 1797004672.4306 0
-  "phd.glo" 1797004672.25768 2294 bb10404b84d2aefa1db5b6534d3d490a "xelatex"
+["cusdep glo gls phd"] 1797005955.99779 "phd.glo" "phd.gls" "phd" 1797005958.61898 0
+  "phd.glo" 1797005958.46145 2376 14444b3a6650f3b317474dd6fd3754cc "xelatex"
   (generated)
   "phd.gls"
   (rewritten before read)
-["xdvipdfmx"] 1797004672.31522 "phd.xdv" "phd.pdf" "phd" 1797004672.43171 0
-  "phd.xdv" 1797004672.25782 1195532 8a17162835335532d7b4eb33520314f7 "xelatex"
+["xdvipdfmx"] 1797005958.51356 "phd.xdv" "phd.pdf" "phd" 1797005958.6201 0
+  "phd.xdv" 1797005958.46145 1198724 8d6068f36250d3c71cb23892cb5d3c21 "xelatex"
   (generated)
   "phd.pdf"
   (rewritten before read)
-["xelatex"] 1797004669.78 "/home/konstantin/Seafile/My Library/Documents/Diss/asrael/phd.tex" "phd.xdv" "phd" 1797004672.43067 0
+["xelatex"] 1797005956.05924 "/home/konstantin/Seafile/My Library/Documents/Diss/asrael/phd.tex" "phd.xdv" "phd" 1797005958.61907 0
   "/etc/texmf/web2c/texmf.cnf" 1781520445.69881 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/home/konstantin/Seafile/My Library/Documents/Diss/asrael/phd.tex" 1797002831.48636 2304 31a266989a75019b3fcae1b7df36af81 ""
   "/home/konstantin/texmf/tex/latex/biblatex/bbx/authoryear.bbx" 1752177141 8023 e8e0dc3bee7befd5fd19457f269384bc ""
@@ -144,9 +144,9 @@
   "chapters/03_nouns.tex" 1788957334 2292 bb41c45de5f848b8dd00c4928a1f7abd ""
   "chapters/04_hyponymy.aux" 1793626772.73535 4602 fda3dfb7d4c55cdb4e834a1be52f4f28 ""
   "chapters/04_hyponymy.tex" 1793626771.33038 15629 d0277fee0daadcbc31559b4dc985f0b6 ""
-  "chapters/05_method.aux" 1797004671.68796 15731 4df9d14507e6912136f337d3b56dac71 "xelatex"
-  "chapters/05_method.tex" 1797004669.60887 95445 cbfb84943375f01785f4ffe5027fb4b2 ""
-  "chapters/appendix.aux" 1797004671.72373 5974 fa6325e1c6ad0b2a104680a946d71dd0 "xelatex"
+  "chapters/05_method.aux" 1797005957.90955 15731 e5adf4641d5cc5e2c22739834b37de35 "xelatex"
+  "chapters/05_method.tex" 1797005953.22789 95754 4ab57ccd3e0c2e9751b5332b6cd2f89c ""
+  "chapters/appendix.aux" 1797005957.94147 5974 bbee04d199cfa291ba4156c8f503aac3 "xelatex"
   "chapters/appendix.tex" 1797002307.63378 6613 d042a5e5c3d8b660a072c676bf986721 ""
   "chapters/glossary.tex" 1797002827.0425 794 432d035eda819af8d421408aad61e214 ""
   "figures/cluster_size_distribution.pdf" 1788957336 175764 d5b6ad369d6a6894a362d46b6366aca2 ""
@@ -154,16 +154,16 @@
   "figures/cosine_similarity_vs_text_length.pdf" 1788957336 30174 4174072a2b5609a979b19d1acf787d35 ""
   "figures/segment_lengths_proiel.pdf" 1788957336 16523 321851f9200809facaf049054972e045 ""
   "figures/ttr_vs_freq.pdf" 1788957336 345777 686f91a78b51f87413f947f91c1d7fc1 ""
-  "phd.aux" 1797004672.23278 22961 0c9c2957ddabacf0998071503ab868cb "xelatex"
+  "phd.aux" 1797005958.43785 22961 0c9c2957ddabacf0998071503ab868cb "xelatex"
   "phd.bbl" 1797004527.57267 213974 d73365559c690c120271fb2476e7ff59 "biber phd"
-  "phd.gls" 1797004027.65354 1618 8bd321c76cc994325c03c54a869f48b1 "cusdep glo gls phd"
+  "phd.gls" 1797005956.05578 1618 8bd321c76cc994325c03c54a869f48b1 "cusdep glo gls phd"
   "phd.glsdefs" 1788957334 1016 085a21695e64a6849689bdf3fafe80c3 ""
-  "phd.lof" 1797004672.25768 1911 5641c21c7167038785deac44b8d0a648 "xelatex"
-  "phd.lot" 1797004672.25768 2670 d2a39f13690519dc15cbad3fe69c606c "xelatex"
-  "phd.out" 1797004672.25378 4016 c85afbb86706caaea04f50a63c1f87ed "xelatex"
-  "phd.run.xml" 1797004672.25768 2332 dbba3836a480b3d68769b8b1b4099143 "xelatex"
+  "phd.lof" 1797005958.46145 1911 5641c21c7167038785deac44b8d0a648 "xelatex"
+  "phd.lot" 1797005958.46145 2670 d2a39f13690519dc15cbad3fe69c606c "xelatex"
+  "phd.out" 1797005958.45781 4016 c85afbb86706caaea04f50a63c1f87ed "xelatex"
+  "phd.run.xml" 1797005958.46145 2332 dbba3836a480b3d68769b8b1b4099143 "xelatex"
   "phd.tex" 1797002831.48636 2304 31a266989a75019b3fcae1b7df36af81 ""
-  "phd.toc" 1797004672.25768 2810 4909e72186e12ba132e7908abf7b8f51 "xelatex"
+  "phd.toc" 1797005958.46145 2810 4909e72186e12ba132e7908abf7b8f51 "xelatex"
   (generated)
   "chapters/05_method.aux"
   "chapters/appendix.aux"
